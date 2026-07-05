@@ -1,0 +1,50 @@
+name: rebuild_healthapp
+description: "A minimal and nature-inspired healing mobile application built with Clean Architecture and Riverpod."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0' # Đảm bảo tương thích với các Flutter SDK hiện tại
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # --- QUẢN LÝ TRẠNG THÁI & ĐIỀU HƯỚNG ---
+  flutter_riverpod: ^2.5.1
+  go_router: ^14.2.0
+
+  # --- ĐỒ HỌA & UI ---
+  cupertino_icons: ^1.0.6
+  # Google_fonts giúp bạn import các font chữ bo tròn nhẹ nhàng (như Nunito, Quicksand) mà không cần tải file ttf về
+  google_fonts: ^8.1.0
+
+  # --- TRẠM ÂM THANH (Tính năng 2) ---
+  just_audio: ^0.9.36
+
+  # --- THÚ ẢO 3D/ANIMATION (Tính năng 3) ---
+#  rive: ^0.13.0
+
+  # --- LƯU TRỮ LOCAL (Dành cho việc lưu Todo, Coin, Chỉ số thú cưng) ---
+  shared_preferences: ^2.2.2
+
+  #--- tối ưu stream audio
+  rxdart: ^0.28.0
+  image_picker: ^1.2.2
+  image_cropper: ^12.2.1
+  record: ^7.1.1
+  path_provider: ^2.1.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Cấu hình assets để chuẩn bị cho âm thanh và hình ảnh của app ở các bước sau
+#  assets:
+#    - assets/audio/
+#    - assets/rive/
