@@ -21,9 +21,24 @@ class VentingSpaceScreen extends ConsumerWidget {
           icon: const Icon(Icons.close_rounded, color: Colors.white60, size: 24),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const Text(
-          'KHÔNG GIAN RIÊNG TƯ',
-          style: TextStyle(color: Colors.white70, fontSize: 14, fontWeight: FontWeight.bold, letterSpacing: 1.5),
+        // title: const Text(
+        //   'KHÔNG GIAN RIÊNG TƯ',
+        //   style: TextStyle(color: Colors.white70, fontSize: 14, fontWeight: FontWeight.bold, letterSpacing: 1.5),
+        // ),
+        title: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // 🔥 ĐÓN NHẬN HERO TRÙNG KHỚP TAG TỪ CARD BAY SANG
+            Hero(
+              tag: 'journal_moon_icon_hero',
+              child: Icon(Icons.cloud_queue_rounded, color: Colors.blueGrey, size: 20),
+            ),
+            SizedBox(width: 8),
+            Text(
+              'KHÔNG GIAN RIÊNG TƯ',
+              style: TextStyle(color: Colors.white70, fontSize: 14, fontWeight: FontWeight.bold, letterSpacing: 1.5),
+            ),
+          ],
         ),
         centerTitle: true,
       ),

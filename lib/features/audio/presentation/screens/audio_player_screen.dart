@@ -1,8 +1,9 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart'; // 🔥 1. BẮT BUỘC: Import GoRouter
 import 'package:just_audio/just_audio.dart';
-import 'package:rxdart/rxdart.dart'; // <--- 1. TÍCH HỢP THƯ VIỆN RXDART CHÍNH THỨC
+import 'package:rxdart/rxdart.dart';
 import '../providers/audio_provider.dart';
 import '../widgets/breathing_wave_circle.dart';
 
@@ -24,14 +25,13 @@ class AudioPlayerScreen extends ConsumerWidget {
     final themeColor = currentTrack.category.accentColor;
 
     return Scaffold(
-      // Thay đổi màu nền toàn màn hình theo Mood của bài đang chọn giống mockup 2
-      //backgroundColor: currentTrack.category.baseColor.withValues(alpha: 0.5),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
           icon: Icon(Icons.keyboard_arrow_down, color: themeColor, size: 32),
-          onPressed: () => Navigator.pop(context),
+          // 🔥 REFACTOR: Thay Navigator.pop bằng context.pop() chuẩn kiến trúc mới
+          onPressed: () => context.pop(),
         ),
         title: Text(
           currentTrack.category.title.toUpperCase(),
@@ -50,7 +50,6 @@ class AudioPlayerScreen extends ConsumerWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Spacer(),
-            // VÒNG TRÒN SÓNG THỞ ĐỘC LẬP TỰ ĐỘNG LOOP
             BreathingWaveCircle(themeColor: themeColor),
             const Spacer(),
 
@@ -69,7 +68,6 @@ class AudioPlayerScreen extends ConsumerWidget {
 
             // PROGRESS BAR NỐI TRỰC TIẾP STREAM SỬ DỤNG RXDART
             StreamBuilder<PositionData>(
-              // 2. Sử dụng Rx.combineLatest2 chuẩn từ thư viện rxdart
               stream: Rx.combineLatest2<Duration, Duration?, PositionData>(
                 notifier.audioPlayer.positionStream,
                 notifier.audioPlayer.durationStream,
@@ -185,7 +183,6 @@ class AudioPlayerScreen extends ConsumerWidget {
   }
 }
 
-// Lớp bổ trợ gộp luồng dữ liệu thời gian phát
 class PositionData {
   final Duration position;
   final Duration duration;
