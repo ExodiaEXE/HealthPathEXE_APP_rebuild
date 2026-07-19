@@ -86,26 +86,68 @@ class _CreateHabitBottomSheetState extends State<CreateHabitBottomSheet> {
             const SizedBox(height: 24),
 
             // 2. KHU VỰC NHẬP TÊN HABIT ĐÍNH KÈM EMOJI ĐÃ CHỌN
+            // Text('Tên thói quen:', style: textTheme.labelMedium),
+            // const SizedBox(height: 10),
+            // TextField(
+            //   controller: _textController,
+            //   autofocus: false,
+            //   maxLength: 40,
+            //   decoration: InputDecoration(
+            //     hintText: 'Nhập tên thói quen...',
+            //     hintStyle: textTheme.labelMedium,
+            //     // 1. Đổi sang dùng prefix (Xóa hoàn toàn prefixIcon và prefixIconConstraints cũ)
+            //     prefix: Padding(
+            //       padding: const EdgeInsets.only(right: 12.0), // Tạo khoảng cách với text nhập
+            //       child: Text(_selectedEmoji, style: const TextStyle(fontSize: 22)),
+            //     ),
+            //     counterText: '',
+            //     filled: true,
+            //     fillColor: AppColors.cardBackground,
+            //     border: OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: BorderSide.none),
+            //     focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: const BorderSide(color: AppColors.primaryGreen, width: 1.5)),
+            //   ),
+            // ),
+            // 2. KHU VỰC NHẬP TÊN HABIT ĐÍNH KÈM EMOJI ĐÃ CHỌN
             Text('Tên thói quen:', style: textTheme.labelMedium),
             const SizedBox(height: 10),
-            TextField(
-              controller: _textController,
-              autofocus: true,
-              maxLength: 40,
-              decoration: InputDecoration(
-                hintText: 'Nhập tên thói quen...',
-                hintStyle: textTheme.labelMedium,
-                // 1. Đổi sang dùng prefix (Xóa hoàn toàn prefixIcon và prefixIconConstraints cũ)
-                prefix: Padding(
-                  padding: const EdgeInsets.only(right: 12.0), // Tạo khoảng cách với text nhập
-                  child: Text(_selectedEmoji, style: const TextStyle(fontSize: 22)),
+            Row(
+              children: [
+                // 🆕 Khối hiển thị Emoji nổi bật bên ngoài ô nhập liệu
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade100, // Hoặc AppColors.cardLight tùy theo theme của bạn
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: Colors.grey.shade300),
+                  ),
+                  child: Text(_selectedEmoji, style: const TextStyle(fontSize: 24)),
                 ),
-                counterText: '',
-                filled: true,
-                fillColor: AppColors.cardBackground,
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: BorderSide.none),
-                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: const BorderSide(color: AppColors.primaryGreen, width: 1.5)),
-              ),
+                const SizedBox(width: 12),
+
+                // Ô nhập liệu kế bên chiếm trọn phần diện tích còn lại
+                Expanded(
+                  child: TextField(
+                    controller: _textController,
+                    autofocus: false,
+                    maxLength: 40,
+                    decoration: InputDecoration(
+                      hintText: 'Nhập tên thói quen...',
+                      hintStyle: textTheme.labelMedium,
+                      counterText: '',
+                      filled: true,
+                      fillColor: AppColors.cardBackground,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(20),
+                        borderSide: BorderSide.none,
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(20),
+                        borderSide: const BorderSide(color: AppColors.primaryGreen, width: 1.5),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 24),
 

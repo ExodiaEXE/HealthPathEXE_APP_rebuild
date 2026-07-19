@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart'; // 🔥 1. BẮT BUỘC: Import GoRouter
+import '../../../../routes/app_router.dart'; // 🔥 2. Import AppRoutes từ core router
 import '../../domain/entities/sound_track.dart';
 import '../providers/audio_provider.dart';
-import 'audio_player_screen.dart';
 
 class AudioCategoryScreen extends ConsumerWidget {
   final TrackCategory category;
@@ -36,14 +37,11 @@ class AudioCategoryScreen extends ConsumerWidget {
             trailing: const Icon(Icons.play_arrow_rounded),
             onTap: () {
               audioNotifier.playTrack(track);
-              Navigator.push(context, MaterialPageRoute(builder: (_) => const AudioPlayerScreen()));
+              // 🔥 REFACTOR: Thay Navigator.push bằng context.push đồng bộ tuyến đường tập trung
+              context.push(AppRoutes.audioPlayer);
             },
           );
-
         },
-
-
-
       ),
     );
   }

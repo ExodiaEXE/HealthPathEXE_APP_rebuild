@@ -1,30 +1,9 @@
-// import 'package:flutter/material.dart';
-//
-// class AppColors {
-//   // Màu chủ đạo (Nature & Pastel)
-//   static const Color sageGreen = Color(0xFF5CA37B);
-//   static const Color softGreen = Color(0xFFa7c957);     // Xanh lá thanh bình (active state)
-//   static const Color lightBlue = Color(0xFFF1F8F5);      // Xanh dương dịu nhẹ (done micro habit)
-//   static const Color softBlue = Color(0xFFE2F0EC);        // Xanh biển nhạt (outline done micro habbit)
-//   static const Color warmEarth = Color(0xFFE6CCB2);     // Tone đất ấm áp
-//   static const Color lightGreen = Color(0xFFd4e09b);      // Hồng pastel nhẹ nhàng
-//
-//   // Màu nền và bề mặt
-//   static const Color background = Color(0xFFFAF9F5);    // Trắng kem tối giản
-//   //static const Color surface = Color(0xFFFEFDFC);
-//   static const Color surface = Colors.white;
-//
-//   // Màu chữ
-//   static const Color textPrimary = Color(0xFF333333);   // Xám đậm (tránh dùng đen thuần để giảm mỏi mắt)
-//   static const Color textSecondary = Color(0xFF7F8C8D); // Xám nhẹ cho sub-title
-
-//Refactor:
 import 'package:flutter/material.dart';
 
 class AppColors {
   // Nền tảng (Backgrounds)
   static const Color backgroundLight = Color(0xFFF8F7F2); // Màu nền ấm áp chung của Profile
-  static const Color backgroundLobby = Color(0xFFFAFAFA); // Màu nền trạm âm thanh
+  static const Color backgroundLobby = Color(0xFFF7F5F0); // Màu nền trạm âm thanh
   static const Color cardBackground = Colors.white; // Thêm màu nền bề mặt thẻ
   static const Color bottomSheetBg = Colors.white;
   static const Color surface = Colors.white; // Thêm màu nền bề mặt thẻ //bỏ
@@ -54,4 +33,11 @@ class AppColors {
   // Trạng thái đặc biệt
   static const Color errorRed = Color(0xFFC85A5A);
   static const Color errorBg = Color(0xFFFCEFEF);
+
+  //
+// 🆕 KHAI BÁO THÊM (Phục vụ cho luồng nhập liệu & Trạng thái mật khẩu)
+  static const Color cardLight = Colors.white;            // Nền trắng của ô nhập liệu
+  static const Color borderLight = Color(0x14000000);     // Viền xám siêu nhẹ (black.withOpacity(0.08))
+  static const Color infoBlue = Color(0xFF42A5F5);        // Trạng thái mật khẩu Rất mạnh (Màu xanh dương)
+  static const Color buttonSecondary = Color(0xFFF2EFE9); // Nền nút "Tạo tài khoản" phụ
 }
