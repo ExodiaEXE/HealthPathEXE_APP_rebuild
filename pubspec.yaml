@@ -44,7 +44,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-  # Cấu hình assets để chuẩn bị cho âm thanh và hình ảnh của app ở các bước sau
-#  assets:
-#    - assets/audio/
-#    - assets/rive/
+  assets:
+    # Thụt lề đúng 4 dấu cách
+    - assets/images/
+    - assets/icons/
